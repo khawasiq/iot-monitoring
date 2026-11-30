@@ -1,3 +1,5 @@
+from typing import Literal, Optional
+
 from pydantic import BaseModel, Field, EmailStr
 
 class Signup(BaseModel):
@@ -16,3 +18,8 @@ class HomeCreate(BaseModel):
 class CreateLocation(BaseModel):
     name: str = Field(min_length=1, max_length=50)
     user_id: int
+class DeviceCreate(BaseModel):
+    device_id: str = Field(min_length=1, max_length=64)
+    name: str = Field(min_length=1, max_length=50)
+    type: Literal["temperature", "temp_humidity"]
+    room: Optional[str] = Field(default=None, max_length=50)
